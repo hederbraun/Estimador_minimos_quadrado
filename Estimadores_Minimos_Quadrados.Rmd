@@ -1,0 +1,72 @@
+---
+title: " Regressão"
+output: html_document
+---
+
+# Estimadores de Mínimos Quadrados
+
+Para o modelo $Y_i = \beta_0 + \beta_1 X_i + e_i$, minimiza-se a soma dos quadrados dos resíduos ($Z$):
+
+$$Z = \sum_{i=1}^n e_i^2 = \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)^2$$
+
+O mínimo de $Z$ é obtido igualando a zero as derivadas parciais em relação a $\hat{\beta}_0$ e $\hat{\beta}_1$, como apresentado abaixo:
+
+$$\frac{\partial Z}{\partial \beta_0} = -2 \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i) = 0$$
+e 
+
+$$\frac{\partial Z}{\partial \beta_1} = -2 \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i)X_i = 0$$
+
+# Sistema de Equações Normais
+Assim, obtemos o sistema de equações normais para o modelo de regressão linear simples:
+
+$$
+\begin{cases}
+\frac{\partial Z}{\partial \beta_0} = -2 \sum\limits_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i) = 0 \\
+\frac{\partial Z}{\partial \beta_1} = -2 \sum\limits_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i) X_i = 0
+\end{cases}
+$$
+Agora, resolvendo o sistema de equações normais e dividindo a derivada de $Z$ em relação a $\hat{\beta}_0$ por $2n$, obtemos:
+
+$$
+\frac{-2 \sum\limits_{i=1}^n Y_i}{2n} + \frac{2 \sum\limits_{i=1}^n \beta_0}{2n} + \frac{2 \sum\limits_{i=1}^n \beta_1 X_i}{2n} = 0
+$$
+
+$$
+\frac{-\sum\limits_{i=1}^n Y_i}{n} + \frac{\sum\limits_{i=1}^n \beta_0}{n} + \frac{\sum\limits_{i=1}^n \beta_1 X_i}{n} = 0
+$$
+
+$$
+-\bar{Y} + \frac{n \beta_0}{n} + \beta_1 \frac{\sum X_i}{n} = 0
+$$
+
+$$
+-\bar{Y} + \beta_0 + \beta_1 \bar{X} = 0
+$$
+
+A equação final pode ser expressa como:
+
+$$
+\hat{\beta}_0 = \bar{Y} - \hat{\beta}_1 \bar{X}
+$$
+
+Da mesma forma, derivando $Z$ em relação a $\hat{\beta}_1$, obtemos:
+
+$$
+\frac{\partial Z}{\partial \beta_1} = -2 \sum_{i=1}^n (Y_i - \beta_0 - \beta_1 X_i) X_i = 0
+$$
+
+$$
+-\sum_{i=1}^n X_i Y_i + \beta_0 \sum_{i=1}^n X_i + \beta_1 \sum_{i=1}^n X_i^2 = 0
+$$
+
+Substituindo $$ \beta_0 = \bar{Y} - \hat{\beta}_1 \bar{X} $$:
+obtemos o estimador de $\hat{\beta}_1$:
+$$
+\hat{\beta}_1 = \frac{\sum\limits_{i=1}^n (X_i Y_i) - \frac{\sum\limits_{i=1}^n X_i \sum\limits_{i=1}^n Y_i}{n}}{\sum\limits_{i=1}^n X_i^2 - \frac{\left(\sum\limits_{i=1}^n X_i\right)^2}{n}} = \frac{\mathrm{SPD_{xy}}}{\mathrm{SQD_x}}
+$$
+
+
+
+
+
+
