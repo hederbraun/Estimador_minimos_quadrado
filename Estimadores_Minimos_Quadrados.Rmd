@@ -1,7 +1,3 @@
----
-title: " Regressão"
-output: html_document
----
 
 # Estimadores de Mínimos Quadrados
 
